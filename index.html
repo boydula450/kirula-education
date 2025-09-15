@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kirula Education — Demo</title>
+  <style>
+    /* ====== Reset & base ====== */
+    :root{ --primary:#0b6efd; --muted:#6b7280; --card:#ffffff; --bg:#f5f7fb; }
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; margin:0; background:var(--bg); color:#0f1724}
+    a{color:var(--primary); text-decoration:none}
+    .container{max-width:1100px; margin:28px auto; padding:18px}
+
+    /* ====== Header ====== */
+    header{display:flex; align-items:center; justify-content:space-between; gap:12px}
+    .brand{display:flex; align-items:center; gap:10px}
+    .logo{width:48px; height:48px; background:linear-gradient(135deg,var(--primary),#4f46e5); border-radius:8px; display:grid; place-items:center; color:white; font-weight:700}
+
+    nav{display:flex; gap:10px}
+    nav a{padding:8px 12px; border-radius:8px; font-size:14px}
+    nav a:hover{background:rgba(11,110,253,0.08)}
+
+    /* ====== Layout ====== */
+    .grid{display:grid; grid-template-columns: 1fr 360px; gap:18px; margin-top:18px}
+    @media (max-width:900px){.grid{grid-template-columns:1fr}}
+
+    /* ====== Card ====== */
+    .card{background:var(--card); padding:16px; border-radius:12px; box-shadow:0 6px 18px rgba(15,23,36,0.06)}
+
+    /* ====== Hero ====== */
+    .hero{display:flex; gap:18px; align-items:center}
+    .hero h1{margin:0; font-size:22px}
+    .hero p{margin:6px 0 0; color:var(--muted)}
+
+    /* ====== Lists & table ====== */
+    .features{display:flex; gap:12px; flex-wrap:wrap; margin-top:12px}
+    .chip{background:#eef2ff; color:#3730a3; padding:8px 10px; border-radius:999px; font-weight:600; font-size:13px}
+
+    table{width:100%; border-collapse:collapse; margin-top:12px}
+    th, td{padding:10px 8px; text-align:left; border-bottom:1px solid #eef2f6}
+    th{background:#fbfdff; font-weight:600; font-size:13px}
+
+    /* ====== Forms ====== */
+    form{display:grid; gap:10px}
+    label{font-size:13px; color:var(--muted)}
+    input[type=text], input[type=email], input[type=password], textarea, select{
+      width:100%; padding:10px 12px; border-radius:8px; border:1px solid #e6edf3; font-size:14px
+    }
+    .row{display:flex; gap:10px}
+    .row .col{flex:1}
+    button{background:var(--primary); color:white; border:0; padding:10px 14px; border-radius:8px; cursor:pointer}
+    button.secondary{background:#eef2ff; color:#0b5ef0}
+    .muted{color:var(--muted); font-size:13px}
+
+    /* ====== small helpers ====== */
+    .success{background:#ecfdf5; color:#065f46; padding:8px; border-radius:6px}
+    .error{background:#fff1f2; color:#7f1d1d; padding:8px; border-radius:6px}
+    .small{font-size:13px}
+    .actions{display:flex; gap:8px}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">KE</div>
+        <div>
+          <div style="font-weight:700">Kirula Education</div>
+          <div class="muted small">Learn. Grow. Succeed.</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#courses">Courses</a>
+        <a href="#signup" id="nav-signup">Sign up</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main class="grid">
+      <!-- main column -->
+      <section>
+        <div class="card hero">
+          <div>
+            <h1>Welcome to Kirula Education — Demo Page</h1>
+            <p>Explore courses, sign up, or contact us. This sample shows HTML, CSS (inline) and JavaScript built into one file.</p>
+            <div class="features" aria-hidden>
+              <span class="chip">Interactive Forms</span>
+              <span class="chip">Course Table</span>
+              <span class="chip">Client-side Validation</span>
+              <span class="chip">Responsive</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" id="courses" style="margin-top:16px">
+          <div style="display:flex; justify-content:space-between; align-items:center">
+            <h3 style="margin:0">Available Courses</h3>
+            <div class="row" style="width:350px">
+              <input id="course-search" type="text" placeholder="Search courses..." />
+              <select id="level-filter">
+                <option value="all">All levels</option>
+                <option value="beginner">Beginner</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced</option>
+              </select>
+            </div>
+          </div>
+
+          <table aria-describedby="courses">
+            <thead>
+              <tr><th>Course</th><th>Level</th><th>Duration</th><th>Price</th></tr>
+            </thead>
+            <tbody id="courses-body">
+              <tr><td>Intro to Web Development</td><td>Beginner</td><td>6 wks</td><td>Free</td></tr>
+              <tr><td>JavaScript Fundamentals</td><td>Beginner</td><td>8 wks</td><td>$49</td></tr>
+              <tr><td>Responsive Design</td><td>Intermediate</td><td>4 wks</td><td>$39</td></tr>
+              <tr><td>Data Structures (JS)</td><td>Advanced</td><td>10 wks</td><td>$79</td></tr>
+              <tr><td>Python for Data Science</td><td>Intermediate</td><td>12 wks</td><td>$99</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h3 style="margin-top:0">Why choose Kirula Education?</h3>
+          <ul>
+            <li>Expert instructors and community support</li>
+            <li>Hands-on projects and real-world examples</li>
+            <li>Flexible schedules and self-paced options</li>
+          </ul>
+
+          <ol>
+            <li>Browse courses</li>
+            <li>Sign up for free or paid plans</li>
+            <li>Start learning and build a portfolio</li>
+          </ol>
+        </div>
+
+      </section>
+
+      <!-- sidebar -->
+      <aside>
+        <div class="card">
+          <h3 style="margin-top:0">Account</h3>
+
+          <!-- Login form -->
+          <form id="login-form" class="js-form">
+            <label for="login-email">Email</label>
+            <input id="login-email" type="email" placeholder="you@example.com" required />
+
+            <label for="login-password">Password</label>
+            <input id="login-password" type="password" placeholder="••••••••" required minlength="6" />
+
+            <div class="actions">
+              <button type="button" id="login-btn">Log in</button>
+              <button type="button" class="secondary" id="to-signup">Create account</button>
+            </div>
+
+            <div id="login-msg" style="margin-top:8px"></div>
+          </form>
+        </div>
+
+        <div class="card" id="signup" style="margin-top:16px">
+          <h3 style="margin-top:0">Sign up</h3>
+          <form id="signup-form" class="js-form">
+            <label for="full-name">Full name</label>
+            <input id="full-name" type="text" placeholder="Your name" required />
+
+            <label for="signup-email">Email</label>
+            <input id="signup-email" type="email" placeholder="you@example.com" required />
+
+            <label for="signup-password">Password</label>
+            <input id="signup-password" type="password" placeholder="Min 6 characters" required minlength="6" />
+
+            <div class="row">
+              <div class="col">
+                <label for="plan">Plan</label>
+                <select id="plan">
+                  <option>Free</option>
+                  <option>Pro</option>
+                  <option>Enterprise</option>
+                </select>
+              </div>
+              <div class="col">
+                <label for="promo">Promo code</label>
+                <input id="promo" type="text" placeholder="Optional" />
+              </div>
+            </div>
+
+            <div class="actions">
+              <button type="button" id="signup-btn">Create account</button>
+              <button type="button" class="secondary" id="to-login">Back to login</button>
+            </div>
+
+            <div id="signup-msg" style="margin-top:8px"></div>
+          </form>
+        </div>
+
+        <div class="card" id="contact" style="margin-top:16px">
+          <h3 style="margin-top:0">Contact us</h3>
+          <form id="contact-form" class="js-form">
+            <label for="c-name">Name</label>
+            <input id="c-name" type="text" required />
+
+            <label for="c-email">Email</label>
+            <input id="c-email" type="email" required />
+
+            <label for="c-message">Message</label>
+            <textarea id="c-message" rows="4" required></textarea>
+
+            <div class="actions">
+              <button type="button" id="contact-btn">Send message</button>
+              <button type="reset" class="secondary">Clear</button>
+            </div>
+
+            <div id="contact-msg" style="margin-top:8px"></div>
+          </form>
+
+          <div style="margin-top:12px">
+            <strong>Office:</strong>
+            <div class="muted">123 Kirula Road, Colombo</div>
+          </div>
+        </div>
+
+      </aside>
+    </main>
+
+    <footer style="text-align:center; margin-top:18px; color:var(--muted)">
+      © Kirula Education — Demo. Built with basic HTML, CSS and JS.
+    </footer>
+  </div>
+
+  <script>
+    // ====== Utility ======
+    const qs = (s, r=document)=> r.querySelector(s);
+    const qsa = (s, r=document)=> Array.from(r.querySelectorAll(s));
+
+    // ====== Course search & filter ======
+    const courseRows = qsa('#courses-body tr');
+    function filterCourses(){
+      const q = qs('#course-search').value.toLowerCase();
+      const level = qs('#level-filter').value;
+      qsa('#courses-body tr').forEach(tr=>{
+        const cells = tr.children;
+        const title = cells[0].textContent.toLowerCase();
+        const lvl = cells[1].textContent.toLowerCase();
+        const matchesQuery = q === '' || title.includes(q);
+        const matchesLevel = level === 'all' || lvl === level;
+        tr.style.display = matchesQuery && matchesLevel ? '' : 'none';
+      })
+    }
+    qs('#course-search').addEventListener('input', filterCourses);
+    qs('#level-filter').addEventListener('change', filterCourses);
+
+    // ====== Login ======
+    qs('#login-btn').addEventListener('click', ()=>{
+      const email = qs('#login-email').value.trim();
+      const pass = qs('#login-password').value;
+      const msg = qs('#login-msg');
+      msg.innerHTML='';
+      if(!email || !pass){ msg.innerHTML = '<div class="error">Please fill in both fields.</div>'; return; }
+      if(pass.length < 6){ msg.innerHTML = '<div class="error">Password must be at least 6 characters.</div>'; return; }
+      // Demo: simple fake auth
+      if(email === 'student@example.com' && pass === 'password'){ msg.innerHTML = '<div class="success">Logged in successfully — welcome back!</div>'; }
+      else { msg.innerHTML = '<div class="success">(Demo) Logged in. For production, integrate with a real auth backend.</div>'; }
+    });
+
+    // ====== Signup ======
+    qs('#signup-btn').addEventListener('click', ()=>{
+      const name = qs('#full-name').value.trim();
+      const email = qs('#signup-email').value.trim();
+      const pass = qs('#signup-password').value;
+      const msg = qs('#signup-msg'); msg.innerHTML='';
+      if(!name || !email || !pass){ msg.innerHTML = '<div class="error">All fields are required.</div>'; return; }
+      if(pass.length < 6){ msg.innerHTML = '<div class="error">Password must be 6+ characters.</div>'; return; }
+      // Pretend to create account
+      msg.innerHTML = '<div class="success">Account created! Check your email to verify (demo).</div>';
+      // optional: add user to a demo table / local list
+      console.log('New signup', {name,email});
+    });
+
+    // Quick links to toggle forms
+    qs('#to-signup').addEventListener('click', ()=>{ qs('#signup').scrollIntoView({behavior:'smooth'}); });
+    qs('#to-login').addEventListener('click', ()=>{ qs('#login-form').scrollIntoView({behavior:'smooth'}); });
+    qs('#nav-signup').addEventListener('click', (e)=>{ e.preventDefault(); qs('#signup').scrollIntoView({behavior:'smooth'}); });
+
+    // ====== Contact form ======
+    qs('#contact-btn').addEventListener('click', ()=>{
+      const name = qs('#c-name').value.trim();
+      const email = qs('#c-email').value.trim();
+      const message = qs('#c-message').value.trim();
+      const msg = qs('#contact-msg'); msg.innerHTML='';
+      if(!name || !email || !message){ msg.innerHTML = '<div class="error">Please complete all fields before sending.</div>'; return; }
+      // Basic email format check
+      if(!/^\S+@\S+\.\S+$/.test(email)){ msg.innerHTML = '<div class="error">Please enter a valid email.</div>'; return; }
+      msg.innerHTML = '<div class="success">Thanks, ' + name.split(' ')[0] + '! Your message has been sent (demo).</div>';
+      // demo: clear message field
+      qs('#c-message').value = '';
+      console.log('Contact message', {name,email,message});
+    });
+
+    // ====== Accessibility: submit on Enter for certain inputs ======
+    qsa('.js-form input').forEach(inp=>{
+      inp.addEventListener('keydown', (e)=>{
+        if(e.key === 'Enter'){
+          const form = inp.closest('form');
+          // find a primary button inside form and click
+          const btn = form.querySelector('button');
+          if(btn) btn.click();
+        }
+      })
+    })
+
+  </script>
+</body>
+</html>
